@@ -258,7 +258,7 @@ jobs:
                 - os: windows-11-arm
                   arch: amd64 # we're cross-compiling at this point
     env:
-      APACHE_LOUNGE_DISTRO_VERSION: 2.4.71-261112
+      APACHE_LOUNGE_DISTRO_VERSION: 2.4.72-261209
       HTTPD_DEV_HOME: 'C:\Apache24'
     steps:
       - name: Checkout
@@ -282,6 +282,7 @@ jobs:
       - name: Run
         run: |
           Start-Process -FilePath ${{ env.HTTPD_DEV_HOME }}\bin\httpd.exe
+          Start-Sleep -Seconds 1
           curl --fail --max-time 10 http://localhost:8090
           curl --fail --max-time 10 http://localhost:8090/mod_cluster_manager
       - name: Preserve logs
