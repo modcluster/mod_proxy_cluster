@@ -282,6 +282,7 @@ jobs:
       - name: Run
         run: |
           Start-Process -FilePath ${{ env.HTTPD_DEV_HOME }}\bin\httpd.exe
+          Start-Sleep -Seconds 1
           curl --fail --max-time 10 http://localhost:8090
           curl --fail --max-time 10 http://localhost:8090/mod_cluster_manager
       - name: Preserve logs
